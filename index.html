@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Jackets Catalogue | Stepin Adventure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#04283a;--sea:#0a6c8a;--aqua:#14c8d4;--foam:#effbfc;--orange:#ff6b2c;--sun:#ffc93c;--pink:#ff4f87;--ink:#062433;
+--d:'Bricolage Grotesque',Georgia,serif;--b:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--b);color:var(--ink);background:var(--foam);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(170deg,var(--deep) 0%,var(--sea) 60%,var(--aqua) 100%);color:#fff;padding:28px 6vw 0;overflow:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-family:var(--d);font-weight:800;font-size:1.3rem;letter-spacing:.3px}
+.logo span{color:var(--sun)}
+.pill{background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:10px 20px;border-radius:99px;font-size:.95rem;transition:transform .2s}
+.pill:hover{transform:scale(1.06)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;max-width:1150px;margin:0 auto;padding:50px 0 110px}
+.hero h1{font-family:var(--d);font-weight:800;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero p{font-size:1.15rem;max-width:30em;opacity:.92;margin-bottom:26px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.badges b{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);padding:7px 14px;border-radius:99px;font-weight:500;font-size:.9rem}
+.btn{display:inline-block;background:var(--sun);color:var(--deep);font-weight:700;text-decoration:none;padding:14px 28px;border-radius:14px;box-shadow:0 8px 0 #c99a0f;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(4px);box-shadow:0 4px 0 #c99a0f}
+.stage{position:relative;display:grid;place-items:center;min-height:380px}
+.ring{position:absolute;width:min(380px,80vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffc93c 0 38%,#ff6b2c 39% 52%,#fff 53% 66%,#ff6b2c 67% 80%,#fff 81% 100%);opacity:.95;animation:spin 40s linear infinite}
+.ring::after{content:"";position:absolute;inset:22%;border-radius:50%;background:var(--sea)}
+.hero-img{position:relative;width:min(300px,62vw);border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.4);background:#fff;animation:bob 4s ease-in-out infinite;z-index:2}
+.tag{position:absolute;z-index:3;background:var(--pink);color:#fff;font-family:var(--d);font-weight:800;padding:8px 14px;border-radius:14px;transform:rotate(-8deg);right:2%;top:6%;box-shadow:0 8px 20px rgba(0,0,0,.3);animation:pop 2.4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-16px) rotate(1.5deg)}}
+@keyframes pop{50%{transform:rotate(-8deg) scale(1.1)}}
+.waves{position:absolute;left:0;bottom:-1px;width:100%;height:110px;overflow:hidden}
+.waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%}
+.w1{animation:slide 14s linear infinite;opacity:.45}
+.w2{animation:slide 9s linear infinite reverse;opacity:.7}
+.w3{animation:slide 20s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* marquee */
+.strip{background:var(--deep);color:var(--sun);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:var(--d);font-weight:600}
+.strip div{display:inline-block;animation:mq 30s linear infinite}
+.strip span{margin:0 26px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:70px 6vw}
+.wrap{max-width:1150px;margin:0 auto}
+h2{font-family:var(--d);font-weight:800;font-size:clamp(1.8rem,4vw,2.9rem);line-height:1.1;margin-bottom:10px}
+.sub{max-width:36em;opacity:.8;margin-bottom:30px}
+
+/* finder */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.chip{border:2px solid var(--deep);background:#fff;color:var(--deep);font:700 .95rem var(--b);padding:10px 20px;border-radius:99px;cursor:pointer;transition:.2s}
+.chip:hover{background:var(--sun)}
+.chip[aria-pressed=true]{background:var(--deep);color:#fff}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:30px}
+.card{--c:var(--aqua);background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 14px 40px rgba(4,40,58,.12);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;border-bottom:8px solid var(--c)}
+.card:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 24px 50px rgba(4,40,58,.2)}
+.card.hide{display:none}
+.pic{position:relative;aspect-ratio:1/1;background:#fff;display:grid;place-items:center;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain;transition:transform .5s}
+.card:hover .pic img{transform:scale(1.08)}
+.pic .fb{position:absolute;font-size:5rem;z-index:0}
+.pic img{position:relative;z-index:1}
+.off{position:absolute;z-index:2;top:14px;left:14px;background:var(--pink);color:#fff;font-family:var(--d);font-weight:800;padding:6px 14px;border-radius:99px}
+.low{position:absolute;z-index:2;top:14px;right:14px;background:#fff;color:var(--orange);font-weight:700;font-size:.8rem;padding:5px 11px;border-radius:99px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.45}}
+.body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.who{color:var(--c);filter:brightness(.7);font-weight:700;font-size:.9rem}
+.card h3{font-family:var(--d);font-size:1.45rem;line-height:1.15}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price strong{font-family:var(--d);font-size:2rem;color:var(--orange)}
+.price s{opacity:.5}
+.save{background:#e6fbe9;color:#157a2d;font-weight:700;font-size:.82rem;padding:3px 10px;border-radius:99px}
+.meter{background:#e3f1f4;border-radius:99px;height:12px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--aqua),var(--c));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.mlabel{display:flex;justify-content:space-between;font-size:.85rem;font-weight:700}
+.specs{list-style:none;display:grid;gap:5px;font-size:.93rem}
+.specs li::before{content:"✔ ";color:var(--c);filter:brightness(.8);font-weight:700}
+.cta{margin-top:auto;display:block;text-align:center;background:var(--deep);color:#fff;text-decoration:none;font-weight:700;padding:13px;border-radius:14px;transition:background .2s}
+.cta:hover{background:var(--orange)}
+
+/* why + safety */
+.why{background:var(--deep);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:26px}
+.tile{border-radius:20px;padding:24px;color:var(--deep);font-weight:500}
+.tile b{display:block;font-family:var(--d);font-size:1.2rem;margin:6px 0 4px}
+.tile:nth-child(1){background:var(--sun)}.tile:nth-child(2){background:var(--aqua)}.tile:nth-child(3){background:#ff9d7a}.tile:nth-child(4){background:#b9f0a6}
+.tile span{font-size:2rem}
+.safe{background:#fff3e0}
+.safe ul{columns:2;gap:36px;list-style:none;max-width:800px}
+.safe li{break-inside:avoid;margin-bottom:12px;padding-left:28px;position:relative}
+.safe li::before{content:"🛟";position:absolute;left:0}
+.note{margin-top:18px;font-size:.9rem;opacity:.75}
+
+/* contact */
+.contact{background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff;text-align:center}
+.contact .row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:26px 0}
+.contact .row a{background:#fff;color:var(--deep);text-decoration:none;font-weight:700;padding:13px 24px;border-radius:99px;transition:transform .2s}
+.contact .row a:hover{transform:scale(1.07)}
+address{font-style:normal;max-width:34em;margin:0 auto;opacity:.95}
+footer{background:var(--deep);color:#fff;text-align:center;padding:20px;font-size:.85rem;opacity:.95}
+
+/* motion */
+.hero h1{animation:up .9s .1s backwards}.hero p{animation:up .9s .3s backwards}.badges{animation:up .9s .5s backwards}.hero .btn{animation:up .9s .7s backwards}
+@keyframes up{from{opacity:0;transform:translateY(34px)}}
+.bub{position:absolute;bottom:-40px;z-index:1;pointer-events:none;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);animation:rise linear infinite}
+@keyframes rise{to{transform:translate(var(--x),-110vh)}}
+.card{opacity:0;transform:translateY(50px) scale(.95);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .3s;transition-delay:calc(var(--i,0)*100ms)}
+.card.in{opacity:1;transform:none}
+.card.in:hover{transform:translateY(-10px) rotate(-.6deg);transition-delay:0s,0s,0s}
+.off{animation:wig 3s ease-in-out infinite}
+@keyframes wig{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-9deg) scale(1.08)}95%{transform:rotate(8deg) scale(1.08)}}
+.cta{position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+@keyframes shine{to{left:140%}}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr;padding-bottom:90px}.stage{order:-1;min-height:320px}.safe ul{columns:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.meter i{width:var(--w)!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <nav>
+    <div class="logo">Stepin<span>Adventure</span></div>
+    <a class="pill" href="#shop">Shop life jackets</a>
+  </nav>
+  <div class="hero-grid">
+    <div>
+      <h1>Float easy. <em>Splash harder.</em></h1>
+      <p>Apex life jackets for kids, juniors and adults. Bright, buoyant and up to 52% off, with a size for every swimmer in your crew.</p>
+      <div class="badges"><b>CE certified</b><b>Reflective tape</b><b>Pickup in 24 hrs</b></div>
+      <a class="btn" href="#shop">Find your fit</a>
+    </div>
+    <div class="stage">
+      <div class="ring"></div>
+      <div class="tag">Up to 52% OFF</div>
+      <img class="hero-img" alt="Apex Optima life jacket" src="https://www.stepinadventure.com/cdn/shop/files/apex_ultima_new.png?v=1776348902&width=700" onerror="this.style.display='none'">
+    </div>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 2400 110" preserveAspectRatio="none"><path fill="#14c8d4" d="M0 50C150 10 300 10 450 50S750 90 900 50 1050 10 1200 50C1350 10 1500 10 1650 50S1950 90 2100 50 2250 10 2400 50V110H0Z"/></svg>
+    <svg class="w2" viewBox="0 0 2400 110" preserveAspectRatio="none"><path fill="#ffc93c" d="M0 65C200 25 400 105 600 65S1000 25 1200 65C1400 25 1600 105 1800 65S2200 25 2400 65V110H0Z"/></svg>
+    <svg class="w3" viewBox="0 0 2400 110" preserveAspectRatio="none"><path fill="#effbfc" d="M0 80C150 50 300 110 450 80S750 50 900 80 1050 110 1200 80C1350 50 1500 110 1650 80S1950 50 2100 80 2250 110 2400 80V110H0Z"/></svg>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="shop">
+  <div class="wrap">
+    <h2>Pick your jacket</h2>
+    <p class="sub">Choose by body weight, not just age. Tap a group to see the jackets that fit.</p>
+    <div class="chips" id="chips" role="group" aria-label="Filter by size group"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2>Why every Apex jacket makes the cut</h2>
+    <div class="tiles">
+      <div class="tile"><span>🛟</span><b>Type III PFD</b>Designed for recreational water fun.</div>
+      <div class="tile"><span>✨</span><b>Reflective tape</b>Easy to spot, even in low light.</div>
+      <div class="tile"><span>💧</span><b>Water-resistant</b>Built to handle splashes, trips after trips.</div>
+      <div class="tile"><span>🔒</span><b>Secure buckles</b>Adjustable straps for a snug fit.</div>
+    </div>
+  </div>
+</section>
+
+<section class="safe">
+  <div class="wrap">
+    <h2>Wear it right</h2>
+    <p class="sub">A life jacket helps reduce the risk of drowning, but it does not guarantee rescue.</p>
+    <ul>
+      <li>Fasten every buckle before you enter the water.</li>
+      <li>Pick the size by actual weight and check the fit.</li>
+      <li>Keep children under adult supervision at all times.</li>
+      <li>Rinse with fresh water and dry it fully after use.</li>
+      <li>Store it cool and dry, away from direct sun.</li>
+      <li>Inspect it regularly for damage or wear.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Grab yours today</h2>
+    <p>Message us and we'll help you pick the right size.</p>
+    <div class="row">
+      <a href="https://api.whatsapp.com/send?phone=918380054988&text=Hi%2C%20I%20want%20to%20know%20about%20your%20life%20jackets">WhatsApp us</a>
+      <a href="tel:+918380054988">Call 83800 54988</a>
+      <a href="https://www.stepinadventure.com/collections/life-jackets">Shop online</a>
+      <a href="https://www.instagram.com/stepinadventure/">@stepinadventure</a>
+    </div>
+    <address>3, Anand Complex, Alkapuri Society, Above Lenskart Showroom, Near Vanaz Metro Station, Paud Road, Kothrud, Pune 411038<br>Customer care 98902 54988 (9:30 am to 8:30 pm) &middot; stepinadventure@gmail.com</address>
+  </div>
+</section>
+<footer>Prices as listed on stepinadventure.com. Offers may change.</footer>
+
+<script>
+const IMG='https://www.stepinadventure.com/cdn/shop/files/';
+const P=[
+{g:'kids',n:'Apex Kids Life Jacket',who:'Ages 3 to 6 · 10–24 kg',c:'#ff9d7a',N:50,now:629,was:1299,off:52,low:'Only 5 left',img:'Gemini_Generated_Image_xqpabpxqpabpxqpa.png?v=1796028185',s:['Type III PFD, CE certified','Water-resistant, adjustable buckles','Reflective tape + whistle'],use:'supervised boating and kids\' water adventures'},
+{g:'kids',n:'Apex Junior Life Jacket',who:'Ages 7 to 13 · 25–40 kg',c:'#ffc93c',N:50,now:789,was:1399,off:44,low:'Only 5 left',img:'51LN3_IzBJL_507bc69b-4e7e-40e9-bc8c-a109ab0c7175.jpg?v=1796027754',s:['Type III PFD, CE certified','Water-resistant, adjustable buckles','Reflective tape + whistle'],use:'supervised recreational water activities'},
+{g:'adult',n:'Apex Yuva Life Jacket',who:'Teens & adults · 40–80 kg · chest 30–50"',c:'#14c8d4',N:100,now:989,was:1699,off:42,low:'Only 5 left',img:'Gemini_Generated_Image_rt0mert0mert0mer.jpg?v=1796024443',s:['Type III PFD, CE certified','Water-resistant material','Reflective tape'],use:'boating and water sports'},
+{g:'adult',n:'Apex 5 Star Life Jacket',who:'Adults · 40–120 kg+ · chest 40–60"',c:'#4d9fff',N:150,now:777,was:1399,off:44,low:'Only 10 left',img:'Apex5starlifejacket.jpg?v=1796022472',s:['Type III PFD, CE certified','Durable, water-resistant build','Reflective tape'],use:'boating, kayaking and water sports'},
+{g:'adult',n:'Apex 5 Star Camouflage',who:'Adults · 40–120 kg+ · chest 40–60"',c:'#7bc043',N:150,now:869,was:1599,off:46,low:'Only 5 left',img:'APEX5STARCAMOUFLAGELIFEJACKET_150N.jpg?v=1796024066',s:['Bold camouflage print','Water-resistant, adjustable buckles','Reflective tape, CE certified'],use:'boating, kayaking and water sports'},
+{g:'adult',n:'Apex Optima Life Jacket',who:'Adults · 40–120 kg+ · Red/Blue or Orange · 300 g',c:'#ff4f87',N:150,now:1100,was:1899,off:42,from:1,low:'Only 3 left',img:'apex_ultima_new.png?v=1776348902',s:['100% EPE foam, quick-release buckles','Water-repellent fabric','High-visibility colour + reflective tape'],use:'boating, sailing, fishing and paddling'}
+];
+const U=['apex-kids-life-jacket','apex-junior-life-jacket-50n-type-iii-pfd','apex-yuva-life-jacket','apex-5-star-life-jacket','apex-5-star-camouflage-life-jacket','apex-optima-life-jacket-adult-size'];
+const G=[['all','All jackets'],['kids','Kids & juniors'],['adult','Teens & adults']];
+const f=n=>'₹'+n.toLocaleString('en-IN');
+const grid=document.getElementById('grid'),chips=document.getElementById('chips');
+grid.innerHTML=P.map((p,i)=>`<article class="card" data-g="${p.g}" style="--c:${p.c}">
+<div class="pic"><span class="fb">🦺</span><img loading="lazy" alt="${p.n}" src="${IMG+p.img}&width=600" onerror="this.style.display='none'"><span class="off">${p.off}% OFF</span></div>
+<div class="body"><span class="who">${p.who}</span><h3>${p.n}</h3>
+<div class="price"><strong>${p.from?'From ':''}${f(p.now)}</strong><s>${f(p.was)}</s><span class="save">Save ${p.from?'up to ':''}${f(p.was-p.now)}</span></div>
+<div><div class="mlabel"><span>Buoyancy</span><span>${p.N}N</span></div><div class="meter"><i style="--w:${p.N/150*100}%" data-w="${p.N/150*100}"></i></div></div>
+<ul class="specs">${p.s.map(x=>`<li>${x}</li>`).join('')}</ul>
+<a class="cta" target="_blank" rel="noopener" href="https://www.stepinadventure.com/products/${U[i]}">www.stepinadventure.com</a></div></article>`).join('');
+chips.innerHTML=G.map((x,i)=>`<button class="chip" data-g="${x[0]}" aria-pressed="${i==0}">${x[1]}</button>`).join('');
+chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
+chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',b.dataset.g!=='all'&&c.dataset.g!==b.dataset.g))};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+'%';io.unobserve(e.target)}}),{threshold:.6});
+grid.querySelectorAll('.meter i').forEach(i=>io.observe(i));
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.15});
+grid.querySelectorAll('.card').forEach((c,i)=>{c.style.setProperty('--i',i%3);ro.observe(c)});
+const hh=document.querySelector('.hero');
+for(let k=0;k<16;k++){const b=document.createElement('span');const s=8+Math.random()*26;b.className='bub';b.style.cssText='width:'+s+'px;height:'+s+'px;left:'+Math.random()*100+'%;--x:'+(Math.random()*80-40)+'px;animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+Math.random()*10+'s';hh.appendChild(b)}
+const t=['Type III PFD','Reflective tape','CE certified','Up to 52% off','Sizes for 10 kg to 120 kg+','Store pickup in 24 hours'].map(x=>`<span>🌊 ${x}</span>`).join('');
+document.getElementById('mq').innerHTML=t+t+t+t;
+</script>
+</body>
+</html>
